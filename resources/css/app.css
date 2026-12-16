@@ -1,9 +1,173 @@
-@import 'tailwindcss';
+/*
+ * Application CSS: Bootstrap 5 with the design tokens mapped onto its variables.
+ * Order matters: Bootstrap first, then tokens, then our overrides.
+ */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import './tokens.css';
+@import './auth.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* Map tokens onto Bootstrap variables */
+:root {
+    --bs-font-sans-serif: var(--font-family-base);
+    --bs-body-font-family: var(--font-family-base);
+    --bs-body-font-size: var(--font-size-body);
+    --bs-body-font-weight: var(--font-weight-body);
+    --bs-body-line-height: var(--line-height-body);
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --bs-body-color: var(--color-secondary);
+    --bs-body-color-rgb: var(--color-secondary-rgb);
+    --bs-body-bg: var(--color-neutral);
+    --bs-body-bg-rgb: var(--color-neutral-rgb);
+    --bs-emphasis-color: var(--color-secondary);
+    --bs-emphasis-color-rgb: var(--color-secondary-rgb);
+    --bs-secondary-color: var(--color-text-muted);
+    --bs-heading-color: var(--color-secondary);
+
+    --bs-primary: var(--color-primary-strong);
+    --bs-primary-rgb: var(--color-primary-strong-rgb);
+    --bs-success: var(--color-success);
+    --bs-success-rgb: var(--color-success-rgb);
+    --bs-warning: var(--color-warning);
+    --bs-warning-rgb: var(--color-warning-rgb);
+    --bs-danger: var(--color-danger);
+    --bs-danger-rgb: var(--color-danger-rgb);
+
+    --bs-link-color: var(--color-primary-strong);
+    --bs-link-color-rgb: var(--color-primary-strong-rgb);
+    --bs-link-hover-color: var(--color-primary-strong-hover);
+    --bs-link-hover-color-rgb: var(--color-primary-strong-hover-rgb);
+
+    --bs-border-color: var(--color-border);
+    --bs-border-radius: var(--radius-md);
+    --bs-border-radius-sm: var(--radius-sm);
+    --bs-border-radius-lg: var(--radius-lg);
+    --bs-border-radius-pill: var(--radius-pill);
+
+    --bs-focus-ring-width: 3px;
+    --bs-focus-ring-opacity: 0.35;
+    --bs-focus-ring-color: rgba(var(--color-primary-rgb), var(--bs-focus-ring-opacity));
+}
+
+h1,
+.h1 {
+    font-size: var(--font-size-h1-mobile);
+    line-height: var(--line-height-h1);
+    font-weight: var(--font-weight-h1);
+}
+
+h2,
+.h2 {
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-h2);
+    font-weight: var(--font-weight-h2);
+}
+
+h3,
+.h3 {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+    font-weight: var(--font-weight-h3);
+}
+
+/* 992px is --layout-breakpoint-desktop (media queries cannot read CSS variables). */
+@media (min-width: 992px) {
+
+    h1,
+    .h1 {
+        font-size: var(--font-size-h1);
+    }
+}
+
+/* Clear focus state on every clickable element */
+a:focus-visible {
+    outline: 0;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--elevation-focus-ring);
+}
+
+/* Buttons: button-primary, button-secondary, button-danger */
+.btn {
+    --bs-btn-padding-x: var(--spacing-md);
+    --bs-btn-padding-y: var(--spacing-sm);
+    --bs-btn-font-size: var(--font-size-label);
+    --bs-btn-font-weight: var(--font-weight-label);
+    --bs-btn-line-height: var(--line-height-label);
+    --bs-btn-border-radius: var(--radius-md);
+    --bs-btn-focus-box-shadow: var(--elevation-focus-ring);
+}
+
+.btn-primary {
+    --bs-btn-color: var(--color-on-primary);
+    --bs-btn-bg: var(--color-primary-strong);
+    --bs-btn-border-color: var(--color-primary-strong);
+    --bs-btn-hover-color: var(--color-on-primary);
+    --bs-btn-hover-bg: var(--color-primary-strong-hover);
+    --bs-btn-hover-border-color: var(--color-primary-strong-hover);
+    --bs-btn-active-color: var(--color-on-primary);
+    --bs-btn-active-bg: var(--color-primary-strong-hover);
+    --bs-btn-active-border-color: var(--color-primary-strong-hover);
+    --bs-btn-disabled-color: var(--color-on-primary);
+    --bs-btn-disabled-bg: var(--color-primary-strong);
+    --bs-btn-disabled-border-color: var(--color-primary-strong);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--color-primary-strong);
+    --bs-btn-bg: var(--color-surface);
+    --bs-btn-border-color: var(--color-primary-strong);
+    --bs-btn-hover-color: var(--color-primary-strong);
+    --bs-btn-hover-bg: var(--color-primary-soft);
+    --bs-btn-hover-border-color: var(--color-primary-strong);
+    --bs-btn-active-color: var(--color-primary-strong);
+    --bs-btn-active-bg: var(--color-primary-soft);
+    --bs-btn-active-border-color: var(--color-primary-strong);
+    --bs-btn-disabled-color: var(--color-primary-strong);
+    --bs-btn-disabled-bg: var(--color-surface);
+    --bs-btn-disabled-border-color: var(--color-primary-strong);
+}
+
+.btn-danger {
+    --bs-btn-color: var(--color-on-primary);
+    --bs-btn-bg: var(--color-danger);
+    --bs-btn-border-color: var(--color-danger);
+    --bs-btn-hover-color: var(--color-on-primary);
+    --bs-btn-hover-bg: var(--color-danger);
+    --bs-btn-hover-border-color: var(--color-danger);
+    --bs-btn-active-color: var(--color-on-primary);
+    --bs-btn-active-bg: var(--color-danger);
+    --bs-btn-active-border-color: var(--color-danger);
+}
+
+/* Alerts: alert-success and alert-error */
+.alert {
+    --bs-alert-padding-x: var(--spacing-md);
+    --bs-alert-padding-y: var(--spacing-md);
+    --bs-alert-margin-bottom: 0;
+    --bs-alert-border-radius: var(--radius-md);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+.alert-success {
+    --bs-alert-color: var(--color-success);
+    --bs-alert-bg: var(--color-success-bg);
+    --bs-alert-border-color: var(--color-success-bg);
+}
+
+.alert-danger {
+    --bs-alert-color: var(--color-danger);
+    --bs-alert-bg: var(--color-danger-bg);
+    --bs-alert-border-color: var(--color-danger-bg);
+}
+
+/* Shared icon size. Color follows the text color of the parent. */
+.icon {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    flex-shrink: 0;
+}
+
+.icon-lg {
+    width: var(--size-icon);
+    height: var(--size-icon);
 }

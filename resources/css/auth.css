@@ -1,0 +1,366 @@
+/*
+ * Login and register pages (docs/DESIGN.md: Layout and Components, "Halaman login dan daftar").
+ * Mobile first: one column. From 992px (--layout-breakpoint-desktop) two panels.
+ */
+
+.auth-body {
+    background-color: var(--color-surface);
+}
+
+.auth-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* auth-panel: blue illustration panel, no text or buttons */
+.auth-panel {
+    flex: 0 0 var(--layout-auth-panel-mobile-height);
+    height: var(--layout-auth-panel-mobile-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Extra space at the bottom and sides keeps the illustration inside the curved edge. */
+    padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-2xl);
+    overflow: hidden;
+    background-color: var(--color-primary);
+    border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+}
+
+.auth-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.auth-illustration svg {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.auth-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* auth-form: one column, content stacked with 24px gaps */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    width: 100%;
+    max-width: var(--layout-auth-form-max-width);
+    padding: var(--spacing-lg);
+}
+
+.auth-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* auth-logo and auth-tagline */
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-h2);
+    font-weight: var(--font-weight-h2);
+}
+
+.auth-logo .icon {
+    color: var(--color-primary-strong);
+}
+
+.auth-tagline {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+    font-weight: var(--font-weight-body-sm);
+}
+
+/* input-line: underlined field with an icon on the left */
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.input-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-xs);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-text-muted);
+}
+
+/* The 2px focus and error line sits on top of the 1px border, so nothing shifts. */
+.input-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--color-primary-strong);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.input-line:focus-within::after {
+    transform: scaleX(1);
+}
+
+.input-line-icon {
+    display: inline-flex;
+    color: var(--color-text-muted);
+}
+
+.input-line:focus-within .input-line-icon {
+    color: var(--color-primary-strong);
+}
+
+.input-line-control {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-secondary);
+    font: inherit;
+}
+
+.input-line-control::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+.input-line.is-invalid::after {
+    background-color: var(--color-danger);
+    transform: scaleX(1);
+}
+
+.input-line-message {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+/* checkbox-remember */
+.checkbox-remember {
+    margin: 0;
+}
+
+.checkbox-remember .form-check-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+.checkbox-remember .form-check-input {
+    border-radius: var(--radius-sm);
+    accent-color: var(--color-primary-strong);
+}
+
+.checkbox-remember .form-check-input:checked {
+    background-color: var(--color-primary-strong);
+    border-color: var(--color-primary-strong);
+}
+
+.checkbox-remember .form-check-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--elevation-focus-ring);
+}
+
+/* button-auth: full width pill with a round icon on the left */
+.btn-auth {
+    --bs-btn-padding-x: var(--spacing-sm);
+    --bs-btn-padding-y: var(--spacing-sm);
+    --bs-btn-font-size: var(--font-size-label);
+    --bs-btn-font-weight: var(--font-weight-label);
+    --bs-btn-line-height: var(--line-height-label);
+    --bs-btn-border-radius: var(--radius-pill);
+    --bs-btn-color: var(--color-on-primary);
+    --bs-btn-bg: var(--color-primary-strong);
+    --bs-btn-border-color: var(--color-primary-strong);
+    --bs-btn-hover-color: var(--color-on-primary);
+    --bs-btn-hover-bg: var(--color-primary-strong-hover);
+    --bs-btn-hover-border-color: var(--color-primary-strong-hover);
+    --bs-btn-active-color: var(--color-on-primary);
+    --bs-btn-active-bg: var(--color-primary-strong-hover);
+    --bs-btn-active-border-color: var(--color-primary-strong-hover);
+    --bs-btn-disabled-color: var(--color-on-primary);
+    --bs-btn-disabled-bg: var(--color-primary-strong);
+    --bs-btn-disabled-border-color: var(--color-primary-strong);
+    --bs-btn-focus-box-shadow: var(--elevation-focus-ring);
+
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+}
+
+/* Same width as the icon, so the label stays centered in the button. */
+.btn-auth::after {
+    content: '';
+    flex: 0 0 var(--size-auth-icon);
+}
+
+.btn-auth-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 var(--size-auth-icon);
+    width: var(--size-auth-icon);
+    height: var(--size-auth-icon);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+}
+
+.btn-auth-label {
+    flex: 1;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* button-auth-secondary: outlined pill, same height as button-auth */
+.btn-auth-secondary {
+    --bs-btn-padding-x: var(--spacing-lg);
+    --bs-btn-padding-y: var(--spacing-sm);
+    --bs-btn-font-size: var(--font-size-label);
+    --bs-btn-font-weight: var(--font-weight-label);
+    --bs-btn-line-height: var(--line-height-label);
+    --bs-btn-border-radius: var(--radius-pill);
+    --bs-btn-color: var(--color-primary-strong);
+    --bs-btn-bg: var(--color-surface);
+    --bs-btn-border-color: var(--color-primary-strong);
+    --bs-btn-hover-color: var(--color-primary-strong);
+    --bs-btn-hover-bg: var(--color-primary-soft);
+    --bs-btn-hover-border-color: var(--color-primary-strong);
+    --bs-btn-active-color: var(--color-primary-strong);
+    --bs-btn-active-bg: var(--color-primary-soft);
+    --bs-btn-active-border-color: var(--color-primary-strong);
+    --bs-btn-disabled-color: var(--color-primary-strong);
+    --bs-btn-disabled-bg: var(--color-surface);
+    --bs-btn-disabled-border-color: var(--color-primary-strong);
+    --bs-btn-focus-box-shadow: var(--elevation-focus-ring);
+
+    width: 100%;
+    min-height: calc(var(--size-auth-icon) + 2 * var(--spacing-sm));
+}
+
+.auth-switch {
+    margin: 0;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+.auth-switch a {
+    font-size: var(--font-size-body-sm);
+}
+
+/* Illustration colors, taken from the palette. Used by partials/auth-illustration. */
+.ill-surface {
+    fill: var(--color-surface);
+}
+
+.ill-neutral {
+    fill: var(--color-neutral);
+}
+
+.ill-primary-soft {
+    fill: var(--color-primary-soft);
+}
+
+.ill-primary-strong {
+    fill: var(--color-primary-strong);
+}
+
+.ill-secondary {
+    fill: var(--color-secondary);
+}
+
+.ill-muted {
+    fill: var(--color-on-secondary-muted);
+}
+
+.ill-border {
+    fill: var(--color-border);
+}
+
+.ill-success {
+    fill: var(--color-success);
+}
+
+.ill-success-bg {
+    fill: var(--color-success-bg);
+}
+
+.ill-warning {
+    fill: var(--color-warning);
+}
+
+.ill-warning-bg {
+    fill: var(--color-warning-bg);
+}
+
+.ill-stroke-surface {
+    fill: none;
+    stroke: var(--color-surface);
+}
+
+.ill-stroke-success {
+    fill: none;
+    stroke: var(--color-success);
+}
+
+.ill-stroke-warning {
+    fill: none;
+    stroke: var(--color-warning);
+}
+
+.ill-coin-text {
+    fill: var(--color-warning);
+    font-family: var(--font-family-base);
+    font-weight: 700;
+}
+
+/* Desktop: two panels. 992px is --layout-breakpoint-desktop. */
+@media (min-width: 992px) {
+    .auth-layout {
+        flex-direction: row;
+    }
+
+    .auth-panel {
+        flex: 0 0 var(--layout-auth-panel-width);
+        height: auto;
+        padding: var(--spacing-2xl);
+        border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    }
+
+    .auth-main {
+        align-items: center;
+    }
+}

@@ -1,0 +1,142 @@
+/*
+ * Design tokens from docs/DESIGN.md and docs/MOTION.md.
+ * Every color, size, radius, spacing, shadow and duration used by the app is defined here.
+ * Do not write raw values in Blade files or in component CSS: use these variables.
+ */
+:root {
+    /* Colors */
+    --color-primary: #0080FF;
+    --color-primary-strong: #0066CC;
+    --color-primary-strong-hover: #0052A3;
+    --color-primary-soft: #E5F2FF;
+    --color-secondary: #040957;
+    --color-neutral: #F1F1F1;
+    --color-surface: #FFFFFF;
+    --color-on-primary: #FFFFFF;
+    --color-on-secondary: #FFFFFF;
+    --color-on-secondary-muted: #C7CAEB;
+    --color-text-muted: #5B6078;
+    --color-border: #DADCE6;
+    --color-success: #166534;
+    --color-success-bg: #DCFCE7;
+    --color-warning: #92400E;
+    --color-warning-bg: #FEF3C7;
+    --color-danger: #B91C1C;
+    --color-danger-bg: #FEE2E2;
+
+    /* The same colors as "R, G, B" triplets: Bootstrap builds some colors with rgba(var(--bs-*-rgb), alpha) */
+    --color-primary-rgb: 0, 128, 255;
+    --color-primary-strong-rgb: 0, 102, 204;
+    --color-primary-strong-hover-rgb: 0, 82, 163;
+    --color-secondary-rgb: 4, 9, 87;
+    --color-neutral-rgb: 241, 241, 241;
+    --color-success-rgb: 22, 101, 52;
+    --color-warning-rgb: 146, 64, 14;
+    --color-danger-rgb: 185, 28, 28;
+
+    /* Typography */
+    --font-family-base: Inter, 'Segoe UI', system-ui, sans-serif;
+
+    --font-size-h1: 28px;
+    --line-height-h1: 36px;
+    --font-weight-h1: 700;
+    --font-size-h1-mobile: 24px;
+
+    --font-size-h2: 22px;
+    --line-height-h2: 30px;
+    --font-weight-h2: 600;
+
+    --font-size-h3: 18px;
+    --line-height-h3: 26px;
+    --font-weight-h3: 600;
+
+    --font-size-body: 16px;
+    --line-height-body: 24px;
+    --font-weight-body: 400;
+
+    --font-size-body-sm: 14px;
+    --line-height-body-sm: 20px;
+    --font-weight-body-sm: 400;
+
+    --font-size-label: 14px;
+    --line-height-label: 20px;
+    --font-weight-label: 600;
+
+    --font-size-caption: 12px;
+    --line-height-caption: 16px;
+    --font-weight-caption: 500;
+
+    --font-size-stat: 28px;
+    --line-height-stat: 36px;
+    --font-weight-stat: 700;
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /* Elevation */
+    --elevation-flat: none;
+    --elevation-card: 0 1px 2px rgba(4, 9, 87, 0.06);
+    --elevation-overlay: 0 8px 24px rgba(4, 9, 87, 0.16);
+    --elevation-focus-ring: 0 0 0 3px rgba(0, 128, 255, 0.35);
+
+    /* Layout */
+    --layout-sidebar-width: 240px;
+    --layout-bottom-nav-height: 64px;
+    --layout-content-max-width: 1200px;
+    --layout-breakpoint-desktop: 992px;
+    /* For reference: CSS variables cannot be used inside media queries. */
+    --layout-auth-panel-width: 50%;
+    --layout-auth-panel-mobile-height: 240px;
+    --layout-auth-form-max-width: 400px;
+
+    /* Component sizes */
+    --size-stat-icon: 44px;
+    --size-auth-icon: 32px;
+    --size-icon: 24px;
+    --size-icon-sm: 20px;
+    --size-touch-target: 44px;
+
+    /* Motion durations (docs/MOTION.md). Motion itself is added in a later stage. */
+    --motion-instant: 0ms;
+    --motion-fast: 150ms;
+    --motion-normal: 250ms;
+    --motion-slow: 400ms;
+    --motion-count-up: 600ms;
+    --motion-ambient-short: 4000ms;
+    --motion-ambient-medium: 5000ms;
+    --motion-ambient-long: 6500ms;
+    --motion-spinner: 700ms;
+    --motion-toast-visible: 4000ms;
+
+    /* Motion easings */
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-emphasis: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-ambient: ease-in-out;
+    --ease-linear: linear;
+
+    /* Motion distances and scales */
+    --distance-nudge: 4px;
+    --distance-float-sm: 6px;
+    --distance-float-md: 8px;
+    --distance-shift: 12px;
+    --scale-press: 0.97;
+    --scale-badge-from: 0.9;
+
+    /* Motion stagger */
+    --stagger-step-default: 60ms;
+    --stagger-step-auth-form: 50ms;
+    --stagger-max-total: 600ms;
+}
