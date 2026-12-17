@@ -5,6 +5,8 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import './tokens.css';
 @import './auth.css';
+@import './layout.css';
+@import './components.css';
 
 /* Map tokens onto Bootstrap variables */
 :root {

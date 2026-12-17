@@ -30,3 +30,40 @@ window.addEventListener('pageshow', (event) => {
             button.disabled = false;
         });
 });
+
+// Flash alerts. A success alert (data-alert-auto-dismiss) disappears by itself after
+// the time set in --motion-toast-visible. The timer pauses while the pointer or the
+// keyboard focus is on the alert. An error alert stays until the user closes it.
+document.querySelectorAll('[data-alert-auto-dismiss]').forEach((alert) => {
+    const visibleFor = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--motion-toast-visible'),
+    );
+
+    if (Number.isNaN(visibleFor)) {
+        return;
+    }
+
+    let timer = null;
+
+    const start = () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => alert.remove(), visibleFor);
+    };
+
+    const pause = () => window.clearTimeout(timer);
+
+    alert.addEventListener('mouseenter', pause);
+    alert.addEventListener('focusin', pause);
+    alert.addEventListener('mouseleave', start);
+    alert.addEventListener('focusout', start);
+
+    start();
+});
+
+document.addEventListener('click', (event) => {
+    const closeButton = event.target.closest('[data-alert-close]');
+
+    if (closeButton) {
+        closeButton.closest('[data-alert]')?.remove();
+    }
+});

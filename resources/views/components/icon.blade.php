@@ -28,5 +28,38 @@
             <path d="M14 3v5h5" />
             <path d="M9 13h6M9 17h4" />
         @break
+
+        @case('home')
+            <path d="M3 11l9-8 9 8" />
+            <path d="M5 10v10h14V10" />
+            <path d="M10 20v-6h4v6" />
+        @break
+
+        @case('users')
+            <circle cx="9" cy="8" r="3.5" />
+            <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+            <circle cx="17" cy="9" r="2.5" />
+            <path d="M17 14.5a5 5 0 0 1 4.5 5" />
+        @break
+
+        @case('settings')
+            <path d="M4 7h10" />
+            <path d="M18 7h2" />
+            <circle cx="16" cy="7" r="2" />
+            <path d="M4 17h2" />
+            <path d="M10 17h10" />
+            <circle cx="8" cy="17" r="2" />
+        @break
+
+        @case('logout')
+            <path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3" />
+            <path d="M16 8l4 4-4 4" />
+            <path d="M20 12H9" />
+        @break
+
+        @case('x')
+            <path d="M6 6l12 12" />
+            <path d="M18 6L6 18" />
+        @break
     @endswitch
 </svg>

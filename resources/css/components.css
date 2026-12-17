@@ -1,0 +1,252 @@
+/*
+ * Shared components for pages after login (docs/DESIGN.md: Components).
+ * card, stat-card, status badges, alert, empty-state and form fields.
+ */
+
+/* card */
+.card {
+    --bs-card-bg: var(--color-surface);
+    --bs-card-color: var(--color-secondary);
+    --bs-card-border-color: var(--color-border);
+    --bs-card-border-radius: var(--radius-lg);
+    --bs-card-inner-border-radius: calc(var(--radius-lg) - 1px);
+    --bs-card-spacer-x: var(--spacing-lg);
+    --bs-card-spacer-y: var(--spacing-lg);
+    box-shadow: var(--elevation-card);
+}
+
+.card-heading {
+    margin: 0 0 var(--spacing-md);
+}
+
+/* stat-card */
+.stat-card-body {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 var(--size-stat-icon);
+    width: var(--size-stat-icon);
+    height: var(--size-stat-icon);
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+}
+
+.stat-value {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: var(--font-size-stat);
+    line-height: var(--line-height-stat);
+    font-weight: var(--font-weight-stat);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+/* status-badge: paid, unpaid, overdue. The text always names the status. */
+.status-badge {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-caption);
+    white-space: nowrap;
+}
+
+.status-badge-paid {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.status-badge-unpaid {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.status-badge-overdue {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+/* alert: message plus close button (colors come from .alert-success and .alert-danger in app.css) */
+.app-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.app-alert-message {
+    flex: 1;
+    min-width: 0;
+}
+
+.app-alert-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 var(--size-icon-sm);
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+}
+
+.app-alert-close:focus-visible {
+    outline: 0;
+    box-shadow: var(--elevation-focus-ring);
+}
+
+/* empty-state */
+.empty-state {
+    padding: var(--spacing-2xl) var(--spacing-md);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+}
+
+.empty-state-title {
+    margin: 0 0 var(--spacing-xs);
+    color: var(--color-secondary);
+}
+
+.empty-state-message {
+    margin: 0;
+}
+
+.empty-state-action {
+    margin-top: var(--spacing-md);
+}
+
+/* Form fields: label on top, error message below */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.form-label {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
+    font-weight: var(--font-weight-label);
+}
+
+.form-control,
+.form-control:focus {
+    background-color: var(--color-surface);
+    color: var(--color-secondary);
+}
+
+.form-control {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-color: var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--elevation-focus-ring);
+}
+
+.form-control.is-invalid,
+.form-control.is-invalid:focus {
+    padding-right: var(--spacing-md);
+    border-color: var(--color-danger);
+    background-image: none;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: var(--elevation-focus-ring);
+}
+
+.field-help {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-caption);
+}
+
+.field-error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+.form-check-label {
+    color: var(--color-secondary);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+.form-check-input {
+    border-color: var(--color-text-muted);
+    border-radius: var(--radius-sm);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-primary-strong);
+    border-color: var(--color-primary-strong);
+}
+
+.form-check-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--elevation-focus-ring);
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    max-width: var(--layout-form-max-width);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.logo-preview {
+    display: block;
+    max-width: 100%;
+    max-height: var(--size-logo-preview);
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    object-fit: contain;
+}
+
+.logo-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.logo-current {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+}

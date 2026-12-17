@@ -99,6 +99,7 @@
     --layout-auth-panel-width: 50%;
     --layout-auth-panel-mobile-height: 240px;
     --layout-auth-form-max-width: 400px;
+    --layout-form-max-width: 640px;
 
     /* Component sizes */
     --size-stat-icon: 44px;
@@ -106,6 +107,8 @@
     --size-icon: 24px;
     --size-icon-sm: 20px;
     --size-touch-target: 44px;
+    --size-avatar: 44px;
+    --size-logo-preview: 96px;
 
     /* Motion durations (docs/MOTION.md). Motion itself is added in a later stage. */
     --motion-instant: 0ms;
