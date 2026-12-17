@@ -1,0 +1,137 @@
+/*
+ * Tables and pagination (docs/DESIGN.md: table-header, table-row, table-row-hover).
+ */
+
+.page-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* A card that holds a table: no inner padding, so the header fills the card */
+.card-flush {
+    overflow: hidden;
+}
+
+.card-flush>.card-body {
+    padding: 0;
+}
+
+.data-table {
+    --bs-table-bg: var(--color-surface);
+    --bs-table-color: var(--color-secondary);
+    --bs-table-border-color: var(--color-border);
+    --bs-table-hover-bg: var(--color-primary-soft);
+    --bs-table-hover-color: var(--color-secondary);
+    margin: 0;
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+}
+
+.data-table thead th {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom-color: var(--color-border);
+    background-color: var(--color-neutral);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-caption);
+    white-space: nowrap;
+}
+
+.data-table tbody td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    vertical-align: middle;
+}
+
+/* Second line under a name (used for the email on phones) */
+.data-table .cell-sub {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-caption);
+    overflow-wrap: anywhere;
+}
+
+/* Numbers are aligned to the right, with digits of equal width */
+.data-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The action buttons stay visible on the right while the other columns scroll on phones */
+.data-table .col-actions {
+    position: sticky;
+    right: 0;
+    background-color: var(--color-surface);
+    box-shadow: -1px 0 0 var(--color-border);
+}
+
+.data-table thead .col-actions {
+    background-color: var(--color-neutral);
+}
+
+.data-table tbody tr:hover .col-actions {
+    background-color: var(--color-primary-soft);
+}
+
+.row-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+}
+
+.btn-sm {
+    --bs-btn-padding-y: var(--spacing-xs);
+    --bs-btn-padding-x: var(--spacing-sm);
+    --bs-btn-font-size: var(--font-size-label);
+    --bs-btn-border-radius: var(--radius-md);
+}
+
+/* Below 992px (--layout-breakpoint-desktop): tighter cells, touch targets of at least 44px */
+@media (max-width: 991.98px) {
+
+    .data-table thead th,
+    .data-table tbody td {
+        padding-right: var(--spacing-sm);
+        padding-left: var(--spacing-sm);
+    }
+
+    .row-action {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--size-touch-target);
+    }
+}
+
+/* Pagination */
+.pagination {
+    --bs-pagination-padding-x: var(--spacing-md);
+    --bs-pagination-padding-y: var(--spacing-sm);
+    --bs-pagination-font-size: var(--font-size-body-sm);
+    --bs-pagination-color: var(--color-primary-strong);
+    --bs-pagination-bg: var(--color-surface);
+    --bs-pagination-border-color: var(--color-border);
+    --bs-pagination-border-radius: var(--radius-md);
+    --bs-pagination-hover-color: var(--color-primary-strong-hover);
+    --bs-pagination-hover-bg: var(--color-primary-soft);
+    --bs-pagination-hover-border-color: var(--color-border);
+    --bs-pagination-focus-color: var(--color-primary-strong-hover);
+    --bs-pagination-focus-bg: var(--color-primary-soft);
+    --bs-pagination-focus-box-shadow: var(--elevation-focus-ring);
+    --bs-pagination-active-color: var(--color-on-primary);
+    --bs-pagination-active-bg: var(--color-primary-strong);
+    --bs-pagination-active-border-color: var(--color-primary-strong);
+    --bs-pagination-disabled-color: var(--color-text-muted);
+    --bs-pagination-disabled-bg: var(--color-surface);
+    --bs-pagination-disabled-border-color: var(--color-border);
+    margin: 0;
+}
+
+.page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--size-touch-target);
+    min-height: var(--size-touch-target);
+}

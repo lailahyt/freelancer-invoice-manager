@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\DemoLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BusinessSettingsController;
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,9 +27,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
-    // Placeholder pages. They are replaced by real controllers in later stages.
+    Route::resource('clients', ClientController::class)->except('show');
+
+    // Placeholder page. It is replaced by a real controller in a later stage.
     Route::view('/invoices', 'invoices.index')->name('invoices.index');
-    Route::view('/clients', 'clients.index')->name('clients.index');
 
     Route::get('/settings', [BusinessSettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [BusinessSettingsController::class, 'update'])->name('settings.update');

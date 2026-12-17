@@ -1,0 +1,29 @@
+/*
+ * Confirmation modal (docs/DESIGN.md: modal, button-danger).
+ */
+
+.modal {
+    --bs-modal-bg: var(--color-surface);
+    --bs-modal-color: var(--color-secondary);
+    --bs-modal-border-color: var(--color-border);
+    --bs-modal-border-radius: var(--radius-lg);
+    --bs-modal-inner-border-radius: calc(var(--radius-lg) - 1px);
+    --bs-modal-box-shadow: var(--elevation-overlay);
+    --bs-modal-padding: var(--spacing-lg);
+    --bs-modal-header-padding: var(--spacing-lg) var(--spacing-lg) 0;
+    --bs-modal-header-border-width: 0;
+    --bs-modal-footer-border-width: 0;
+    --bs-modal-footer-gap: var(--spacing-sm);
+}
+
+.modal-backdrop {
+    --bs-backdrop-bg: var(--color-secondary);
+}
+
+.modal-title {
+    margin: 0;
+}
+
+.modal-body p {
+    margin: 0;
+}

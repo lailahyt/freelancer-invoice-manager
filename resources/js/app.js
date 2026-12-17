@@ -1,3 +1,6 @@
+// Bootstrap's modal script. Importing it switches on the data-bs-toggle="modal" buttons.
+import 'bootstrap/js/dist/modal';
+
 // Disable the submit buttons of a form once it is sent, so a double click cannot
 // submit it twice. Opt in with the data-prevent-double-submit attribute on the form.
 document.addEventListener('submit', (event) => {
