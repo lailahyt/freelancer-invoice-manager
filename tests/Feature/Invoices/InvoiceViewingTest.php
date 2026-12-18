@@ -163,6 +163,9 @@ class InvoiceViewingTest extends TestCase
 
     public function test_the_details_page_shows_the_saved_data_items_and_summary(): void
     {
+        // Due date is Dec 15, so "today" is fixed before it. Otherwise the badge would say Overdue.
+        $this->travelTo(Carbon::parse('2026-12-10 12:00:00'));
+
         $this->user->forceFill([
             'business_address' => "12 Example Street\nAustin, TX",
             'payment_notes' => 'Pay by bank transfer.',

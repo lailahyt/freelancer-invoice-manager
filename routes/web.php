@@ -30,6 +30,8 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('clients', ClientController::class)->except('show');
 
+    Route::post('invoices/{invoice}/mark-paid', [InvoiceController::class, 'markPaid'])->name('invoices.mark-paid');
+    Route::post('invoices/{invoice}/mark-unpaid', [InvoiceController::class, 'markUnpaid'])->name('invoices.mark-unpaid');
     Route::resource('invoices', InvoiceController::class);
 
     Route::get('/settings', [BusinessSettingsController::class, 'edit'])->name('settings.edit');

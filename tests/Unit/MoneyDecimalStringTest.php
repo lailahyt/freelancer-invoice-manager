@@ -31,7 +31,17 @@ class MoneyDecimalStringTest extends TestCase
         $this->assertSame($expected, Money::toDecimalString($cents));
     }
 
-    #[DataProvider('amounts')]
+    /**
+     * Same amounts, only the cents (the test does not need the text).
+     *
+     * @return array<string, array{0: int}>
+     */
+    public static function cents(): array
+    {
+        return array_map(fn(array $row): array => [$row[0]], self::amounts());
+    }
+
+    #[DataProvider('cents')]
     public function test_the_string_can_be_parsed_back_to_the_same_cents(int $cents): void
     {
         $this->assertSame($cents, Money::parse(Money::toDecimalString($cents)));

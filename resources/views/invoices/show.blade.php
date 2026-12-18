@@ -16,6 +16,17 @@
                     </div>
 
                     <div class="row-actions">
+                        {{-- Unpaid: Mark as paid. Paid: Mark as unpaid (with a confirmation), which unlocks the invoice. --}}
+                        @can('markPaid', $invoice)
+                            <form method="POST" action="{{ route('invoices.mark-paid', $invoice) }}" data-prevent-double-submit>
+                                @csrf
+                                <button type="submit" class="btn btn-primary">Mark as paid</button>
+                            </form>
+                        @endcan
+                        @can('markUnpaid', $invoice)
+                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                                data-bs-target="#mark-unpaid-invoice">Mark as unpaid</button>
+                        @endcan
                         @can('update', $invoice)
                             <a href="{{ route('invoices.edit', $invoice) }}" class="btn btn-outline-primary">Edit</a>
                         @endcan
@@ -35,6 +46,12 @@
                         <dt>Due date</dt>
                         <dd>{{ $invoice->due_date->format('M j, Y') }}</dd>
                     </div>
+                    @if ($invoice->paid_at)
+                        <div>
+                            <dt>Paid on</dt>
+                            <dd>{{ $invoice->paid_at->format('M j, Y') }}</dd>
+                        </div>
+                    @endif
                 </dl>
 
                 {{-- From and Bill to come from the copy saved on the invoice, not from the live profile. --}}
@@ -102,6 +119,32 @@
             @endif
         </div>
     </div>
+
+    @can('markUnpaid', $invoice)
+        <div class="modal fade" id="mark-unpaid-invoice" tabindex="-1" aria-labelledby="mark-unpaid-invoice-title"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form method="POST" action="{{ route('invoices.mark-unpaid', $invoice) }}" data-prevent-double-submit>
+                        @csrf
+
+                        <div class="modal-header">
+                            <h2 class="modal-title h3" id="mark-unpaid-invoice-title">Mark as unpaid?</h2>
+                        </div>
+
+                        <div class="modal-body">
+                            <p><strong>{{ $invoice->number }}</strong> will be unpaid again and you can edit it.</p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Mark as unpaid</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @endcan
 
     @can('delete', $invoice)
         <div class="modal fade" id="delete-invoice" tabindex="-1" aria-labelledby="delete-invoice-title" aria-hidden="true">

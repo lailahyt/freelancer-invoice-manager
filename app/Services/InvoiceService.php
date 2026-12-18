@@ -13,7 +13,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Creates and updates unpaid invoices.
+ * Creates and updates unpaid invoices, and moves them between unpaid and paid.
  *
  * Everything the browser sends about money is only input. The amounts are always
  * calculated here with InvoiceCalculator, in cents, and saved in one transaction.
@@ -69,6 +69,53 @@ final class InvoiceService
 
             $locked->items()->delete();
             $this->saveItems($locked, $calculation);
+
+            return $locked;
+        });
+    }
+
+    /**
+     * Unpaid -> paid, with the payment time set by the server.
+     */
+    public function markPaid(Invoice $invoice): Invoice
+    {
+        return $this->changeStatus(
+            $invoice,
+            from: Invoice::STATUS_UNPAID,
+            to: Invoice::STATUS_PAID,
+            paidAt: now(),
+            message: 'This invoice is already paid.',
+        );
+    }
+
+    /**
+     * Paid -> unpaid, and the payment time is cleared. The invoice can be edited again.
+     */
+    public function markUnpaid(Invoice $invoice): Invoice
+    {
+        return $this->changeStatus(
+            $invoice,
+            from: Invoice::STATUS_PAID,
+            to: Invoice::STATUS_UNPAID,
+            paidAt: null,
+            message: 'This invoice is not marked as paid.',
+        );
+    }
+
+    /**
+     * The row is locked and read again, so two requests at the same time cannot both
+     * change the same invoice from the same status.
+     */
+    private function changeStatus(Invoice $invoice, string $from, string $to, mixed $paidAt, string $message): Invoice
+    {
+        return DB::transaction(function () use ($invoice, $from, $to, $paidAt, $message): Invoice {
+            $locked = Invoice::query()->whereKey($invoice->getKey())->lockForUpdate()->firstOrFail();
+
+            if ($locked->status !== $from) {
+                throw new AuthorizationException($message);
+            }
+
+            $locked->forceFill(['status' => $to, 'paid_at' => $paidAt])->save();
 
             return $locked;
         });

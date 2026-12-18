@@ -170,8 +170,9 @@ class InvoiceUpdateTest extends TestCase
             ->get(route('invoices.show', $invoice))
             ->assertSeeText('Acme Co')
             ->assertDontSeeText('New Company Ltd')
-            ->assertSeeText('Morgan Digital Studio')
-            ->assertDontSeeText('New Studio Name');
+            // The sidebar shows the live business name, so only the "From" block is checked.
+            ->assertSee('<p class="invoice-party-name">Morgan Digital Studio</p>', false)
+            ->assertDontSee('<p class="invoice-party-name">New Studio Name</p>', false);
     }
 
     public function test_invalid_update_input_changes_nothing(): void
@@ -252,6 +253,9 @@ class InvoiceUpdateTest extends TestCase
 
     public function test_guests_cannot_edit_or_update(): void
     {
+        // setUp() logged the user in while creating the invoice. Make this request a real guest.
+        $this->app['auth']->forgetGuards();
+
         $this->get(route('invoices.edit', $this->invoice))->assertRedirect(route('login'));
         $this->put(route('invoices.update', $this->invoice), $this->invoiceData($this->client))
             ->assertRedirect(route('login'));

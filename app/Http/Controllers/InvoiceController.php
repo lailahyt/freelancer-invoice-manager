@@ -18,24 +18,47 @@ class InvoiceController extends Controller
     public function __construct(private readonly InvoiceService $invoices) {}
 
     /**
-     * The logged-in user's invoices, newest first, 10 per page.
+     * Tabs of the invoice list. The key is the value of ?status=. "all" is the default.
+     */
+    public const STATUS_FILTERS = ['all', 'unpaid', 'overdue', 'paid'];
+
+    /**
+     * The logged-in user's invoices, newest first, 10 per page, filtered by ?status=.
+     *
+     * - unpaid: every unpaid invoice, including the overdue ones
+     * - overdue: unpaid and the due date is before today
+     * - paid: paid invoices
+     * - anything else: all invoices
      */
     public function index(Request $request): View|RedirectResponse
     {
         Gate::authorize('viewAny', Invoice::class);
 
-        $invoices = $request->user()
-            ->invoices()
+        $status = $this->statusFilter($request);
+        $query = $request->user()->invoices();
+
+        match ($status) {
+            'unpaid' => $query->unpaid(),
+            'overdue' => $query->overdue(),
+            'paid' => $query->paid(),
+            default => null,
+        };
+
+        // The filter stays in the pagination links.
+        $filterQuery = $status === 'all' ? [] : ['status' => $status];
+
+        $invoices = $query
             ->orderByDesc('issue_date')
             ->orderByDesc('id')
-            ->paginate(10);
+            ->paginate(10)
+            ->appends($filterQuery);
 
         // After deleting the last invoice of a page, go back to the last page that still exists.
         if ($invoices->isEmpty() && $invoices->currentPage() > 1) {
-            return redirect()->route('invoices.index', ['page' => $invoices->lastPage()]);
+            return redirect()->route('invoices.index', $filterQuery + ['page' => $invoices->lastPage()]);
         }
 
-        return view('invoices.index', ['invoices' => $invoices]);
+        return view('invoices.index', ['invoices' => $invoices, 'status' => $status]);
     }
 
     public function create(Request $request): View
@@ -116,6 +139,47 @@ class InvoiceController extends Controller
         return redirect()
             ->route('invoices.index')
             ->with('success', "Invoice {$number} deleted.");
+    }
+
+    /**
+     * Unpaid -> paid. paid_at is set by the server.
+     */
+    public function markPaid(Invoice $invoice): RedirectResponse
+    {
+        Gate::authorize('markPaid', $invoice);
+
+        $invoice = $this->invoices->markPaid($invoice);
+
+        return redirect()
+            ->route('invoices.show', $invoice)
+            ->with('success', "Invoice {$invoice->number} marked as paid.")
+            // Read by the badge animation in a later stage. Nothing animates yet.
+            ->with('badge_updated', $invoice->id);
+    }
+
+    /**
+     * Paid -> unpaid. paid_at is cleared and the invoice is unlocked.
+     */
+    public function markUnpaid(Invoice $invoice): RedirectResponse
+    {
+        Gate::authorize('markUnpaid', $invoice);
+
+        $invoice = $this->invoices->markUnpaid($invoice);
+
+        return redirect()
+            ->route('invoices.show', $invoice)
+            ->with('success', "Invoice {$invoice->number} marked as unpaid.")
+            ->with('badge_updated', $invoice->id);
+    }
+
+    /**
+     * The tab named in ?status=. An unknown value (or a list) means "all".
+     */
+    private function statusFilter(Request $request): string
+    {
+        $status = $request->query('status');
+
+        return is_string($status) && in_array($status, self::STATUS_FILTERS, true) ? $status : 'all';
     }
 
     /**

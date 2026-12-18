@@ -57,6 +57,34 @@ class InvoicePolicy
             : Response::deny('Paid invoices cannot be deleted.');
     }
 
+    /**
+     * Only the owner can mark an unpaid invoice as paid.
+     */
+    public function markPaid(User $user, Invoice $invoice): Response
+    {
+        if (! $this->owns($user, $invoice)) {
+            return Response::deny();
+        }
+
+        return $this->isUnpaid($invoice)
+            ? Response::allow()
+            : Response::deny('This invoice is already paid.');
+    }
+
+    /**
+     * Only the owner can bring a paid invoice back to unpaid. This is the way to unlock it.
+     */
+    public function markUnpaid(User $user, Invoice $invoice): Response
+    {
+        if (! $this->owns($user, $invoice)) {
+            return Response::deny();
+        }
+
+        return $invoice->status === Invoice::STATUS_PAID
+            ? Response::allow()
+            : Response::deny('This invoice is not marked as paid.');
+    }
+
     private function owns(User $user, Invoice $invoice): bool
     {
         return (int) $invoice->user_id === (int) $user->id;
