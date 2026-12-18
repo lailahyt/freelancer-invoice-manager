@@ -31,6 +31,18 @@ final class Money
     }
 
     /**
+     * Cents as plain decimal text for form fields, e.g. 125050 => "1250.50" (no symbol, no commas).
+     */
+    public static function toDecimalString(int $cents): string
+    {
+        if ($cents < 0) {
+            throw new InvalidArgumentException('Negative amounts are not supported.');
+        }
+
+        return intdiv($cents, 100) . '.' . str_pad((string) ($cents % 100), 2, '0', STR_PAD_LEFT);
+    }
+
+    /**
      * Parse dollar text into cents, e.g. "1250.50" => 125050.
      *
      * Accepted: "1250", "1250.5", "1250.50", "$1,250.00", "1,250".

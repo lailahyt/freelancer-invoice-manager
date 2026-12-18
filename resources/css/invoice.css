@@ -1,0 +1,280 @@
+/*
+ * Invoice pages (docs/DESIGN.md: invoice form, summary-card, service rows).
+ * Two columns from 992px (--layout-breakpoint-desktop), one column below it.
+ * Media queries cannot read CSS variables, so 992px and 576px are written out.
+ */
+
+.invoice-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+    align-items: start;
+}
+
+.invoice-main,
+.invoice-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+}
+
+@media (min-width: 992px) {
+    .invoice-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    /* The summary stays in view while the page scrolls. */
+    .invoice-side {
+        position: sticky;
+        top: var(--spacing-lg);
+    }
+}
+
+/* Groups of fields: one column on phones, two from 576px */
+.invoice-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+}
+
+@media (min-width: 576px) {
+    .invoice-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .invoice-field-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Select box, styled like .form-control */
+.form-select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    padding-right: calc(var(--spacing-md) * 2 + var(--spacing-sm));
+    border-color: var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-secondary);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+}
+
+.form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--elevation-focus-ring);
+}
+
+.form-select.is-invalid,
+.form-select.is-invalid:focus {
+    border-color: var(--color-danger);
+}
+
+.form-select.is-invalid:focus {
+    box-shadow: var(--elevation-focus-ring);
+}
+
+/* Service rows */
+.items-error {
+    margin-bottom: var(--spacing-sm);
+}
+
+.items-footer {
+    margin-top: var(--spacing-md);
+}
+
+/*
+ * A row opens and closes by animating grid-template-rows between 0fr and 1fr
+ * (docs/MOTION.md: item-row-add, item-row-remove). The clip keeps a little room
+ * around the row so the focus ring of an input is not cut off.
+ */
+.item-row-shell {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+        grid-template-rows var(--motion-normal) var(--ease-enter),
+        opacity var(--motion-normal) var(--ease-enter);
+}
+
+.item-row-shell.is-entering,
+.item-row-shell.is-leaving {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.item-row-shell.is-leaving {
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-exit);
+}
+
+.item-row-clip {
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--spacing-xs);
+    margin: calc(-1 * var(--spacing-xs));
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+    align-items: start;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.item-row-shell:first-child .item-row {
+    padding-top: 0;
+}
+
+.item-row-shell:last-child .item-row {
+    border-bottom: 0;
+}
+
+.item-description {
+    grid-column: 1 / -1;
+}
+
+.item-amount-value {
+    display: flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-label);
+    overflow-wrap: anywhere;
+}
+
+.item-remove {
+    align-self: end;
+    min-height: var(--size-touch-target);
+}
+
+@media (min-width: 576px) {
+    .item-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    }
+}
+
+/* Summary card */
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin: 0;
+}
+
+.summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-xs) var(--spacing-md);
+}
+
+.summary-row dt {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-body);
+}
+
+.summary-row dd {
+    margin: 0;
+    margin-left: auto;
+    color: var(--color-secondary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.summary-total {
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.summary-total dt {
+    color: var(--color-secondary);
+    font-weight: var(--font-weight-label);
+}
+
+.summary-total dd {
+    font-size: var(--font-size-stat);
+    line-height: var(--line-height-stat);
+    font-weight: var(--font-weight-stat);
+}
+
+.invoice-preview-note {
+    margin: 0;
+}
+
+/* Invoice details page */
+.invoice-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.invoice-head-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.invoice-number {
+    margin: 0;
+}
+
+.invoice-dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0 0;
+}
+
+.invoice-dates dt,
+.invoice-party-title {
+    margin: 0 0 var(--spacing-xs);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    font-weight: var(--font-weight-caption);
+}
+
+.invoice-dates dd {
+    margin: 0;
+}
+
+.invoice-parties {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+@media (min-width: 576px) {
+    .invoice-parties {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.invoice-parties p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.invoice-party-name {
+    font-weight: var(--font-weight-label);
+}
+
+.invoice-text {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Keep the line breaks the user typed (addresses, notes) */
+.preserve-lines {
+    white-space: pre-line;
+}

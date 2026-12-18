@@ -9,6 +9,7 @@
 @import './components.css';
 @import './table.css';
 @import './modal.css';
+@import './invoice.css';
 
 /* Map tokens onto Bootstrap variables */
 :root {
