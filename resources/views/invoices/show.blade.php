@@ -16,11 +16,14 @@
                     </div>
 
                     <div class="row-actions">
+                        {{-- The one primary button of this page. --}}
+                        <a href="{{ route('invoices.pdf', $invoice) }}" class="btn btn-primary">Download PDF</a>
+
                         {{-- Unpaid: Mark as paid. Paid: Mark as unpaid (with a confirmation), which unlocks the invoice. --}}
                         @can('markPaid', $invoice)
                             <form method="POST" action="{{ route('invoices.mark-paid', $invoice) }}" data-prevent-double-submit>
                                 @csrf
-                                <button type="submit" class="btn btn-primary">Mark as paid</button>
+                                <button type="submit" class="btn btn-outline-primary">Mark as paid</button>
                             </form>
                         @endcan
                         @can('markUnpaid', $invoice)

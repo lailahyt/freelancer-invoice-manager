@@ -5,17 +5,22 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Invoices\StoreInvoiceRequest;
 use App\Http\Requests\Invoices\UpdateInvoiceRequest;
 use App\Models\Invoice;
+use App\Services\InvoicePdf;
 use App\Services\InvoiceService;
 use App\Support\DecimalText;
 use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class InvoiceController extends Controller
 {
-    public function __construct(private readonly InvoiceService $invoices) {}
+    public function __construct(
+        private readonly InvoiceService $invoices,
+        private readonly InvoicePdf $pdfs,
+    ) {}
 
     /**
      * Tabs of the invoice list. The key is the value of ?status=. "all" is the default.
@@ -95,6 +100,17 @@ class InvoiceController extends Controller
         Gate::authorize('view', $invoice);
 
         return view('invoices.show', ['invoice' => $invoice->load('items')]);
+    }
+
+    /**
+     * Downloads the invoice as a PDF named after its number (INV-0001.pdf).
+     * Same rule as the details page: only the owner, and paid invoices too.
+     */
+    public function pdf(Invoice $invoice): Response
+    {
+        Gate::authorize('view', $invoice);
+
+        return $this->pdfs->download($invoice);
     }
 
     public function edit(Request $request, Invoice $invoice): View
