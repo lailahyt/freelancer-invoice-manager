@@ -213,11 +213,11 @@ class InvoicePdfTest extends TestCase
 
         // Business (top left) and client, from the copy saved on the invoice.
         $this->assertStringContainsString('Morgan Digital Studio', $html);
-        $this->assertStringContainsString('12 Example Street<br>', $html);
-        $this->assertStringContainsString('Austin, TX', $html);
+        // Line breaks are <br>. Spaces around it do not matter in HTML (and an editor may reformat the template).
+        $this->assertMatchesRegularExpression('#12 Example Street\s*<br>\s*Austin, TX#', $html);
         $this->assertStringContainsString('Acme Co', $html);
         $this->assertStringContainsString('jamie@example.com', $html);
-        $this->assertStringContainsString('99 Sample Road<br>', $html);
+        $this->assertMatchesRegularExpression('#99 Sample Road\s*<br>\s*Dallas, TX#', $html);
 
         // Items table.
         $this->assertStringContainsString('Description', $html);
@@ -397,7 +397,9 @@ class InvoicePdfTest extends TestCase
     public function test_the_pdf_never_uses_the_logo_of_another_user(): void
     {
         $other = User::factory()->create();
-        Storage::disk('public')->put('logos/other.png', file_get_contents(UploadedFile::fake()->image('o.png', 50, 50)->getRealPath()));
+        // Keep the fake file in a variable: it is deleted as soon as the object is gone.
+        $file = UploadedFile::fake()->image('o.png', 50, 50);
+        Storage::disk('public')->put('logos/other.png', file_get_contents($file->getRealPath()));
         $other->forceFill(['logo_path' => 'logos/other.png'])->save();
 
         $this->assertStringNotContainsString('<img', $this->html($this->invoice));
@@ -439,7 +441,7 @@ class InvoicePdfTest extends TestCase
             ],
         ]);
 
-        $this->assertStringContainsString('Line one<br>', $this->html($invoice));
+        $this->assertMatchesRegularExpression('#Line one\s*<br>\s*Line two\s*<br>\s*Line three#', $this->html($invoice));
 
         $this->actingAs($this->user)
             ->get(route('invoices.pdf', $invoice))
