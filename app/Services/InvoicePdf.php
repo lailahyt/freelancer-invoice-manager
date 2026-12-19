@@ -47,14 +47,34 @@ final class InvoicePdf
 
         return Pdf::loadHTML($this->html($invoice))
             ->setPaper(config('invoice_pdf.paper'), 'portrait')
-            // Nothing is fetched from the internet and no PHP is run from the template.
-            ->setOption([
-                'enable_remote' => false,
-                'enable_php' => false,
-                'enable_javascript' => false,
-                'default_font' => 'DejaVu Sans',
-            ])
+            ->setOption($this->options())
             ->download($this->filename($invoice));
+    }
+
+    /**
+     * Options for DomPDF.
+     *
+     * DomPDF writes every image (also our logo, which is a data URI) to a temporary file first.
+     * By default that folder is the one PHP reports as "temp", and on some Windows setups the
+     * web server reports C:\Windows, which is not writable. The logo is then silently left out.
+     * So the temporary files go to a folder inside storage, which the app can always write to.
+     *
+     * @return array<string, mixed>
+     */
+    private function options(): array
+    {
+        $tempDir = storage_path('app/dompdf-tmp');
+
+        File::ensureDirectoryExists($tempDir);
+
+        return [
+            // Nothing is fetched from the internet and no PHP is run from the template.
+            'enable_remote' => false,
+            'enable_php' => false,
+            'enable_javascript' => false,
+            'default_font' => 'DejaVu Sans',
+            'temp_dir' => $tempDir,
+        ];
     }
 
     public function filename(Invoice $invoice): string
