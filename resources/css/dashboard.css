@@ -1,0 +1,31 @@
+/*
+ * Dashboard (docs/DESIGN.md: Layout, stat-card, table).
+ * Three stat-cards in one row on desktop, one column below 992px (--layout-breakpoint-desktop).
+ */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+}
+
+@media (min-width: 992px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* A long amount may wrap instead of pushing the card wider */
+.dashboard-stats .stat-card-body>div {
+    min-width: 0;
+}
+
+.dashboard-stats .stat-value {
+    overflow-wrap: anywhere;
+}
+
+/* The heading of a card that holds a table (the card itself has no inner padding) */
+.table-card-heading {
+    margin: 0;
+    padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+}

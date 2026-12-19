@@ -29,11 +29,11 @@ class NavigationTest extends TestCase
         $this->get($url)->assertRedirect(route('login'));
     }
 
-    public function test_the_placeholder_pages_show_an_empty_state(): void
+    public function test_the_list_pages_show_an_empty_state(): void
     {
         $this->actingAs(User::factory()->create());
 
-        $this->get('/dashboard')->assertOk()->assertSeeText('Dashboard coming soon');
+        $this->get('/dashboard')->assertOk()->assertSeeText('No invoices yet');
         $this->get('/invoices')->assertOk()->assertSeeText('No invoices yet');
         $this->get('/clients')->assertOk()->assertSeeText('No clients yet');
     }

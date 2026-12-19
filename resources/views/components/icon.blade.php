@@ -57,6 +57,22 @@
             <path d="M20 12H9" />
         @break
 
+        @case('clock')
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+        @break
+
+        @case('alert')
+            <path d="M12 3.5l9.5 16.5h-19L12 3.5z" />
+            <path d="M12 10v4" />
+            <path d="M12 17h.01" />
+        @break
+
+        @case('check-circle')
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 12.5l3 3 5-6" />
+        @break
+
         @case('x')
             <path d="M6 6l12 12" />
             <path d="M18 6L6 18" />

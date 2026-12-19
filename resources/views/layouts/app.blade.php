@@ -76,7 +76,8 @@
 
         <div class="app-main">
             <header class="app-topbar">
-                <h1 class="app-topbar-title">@yield('title')</h1>
+                {{-- "heading" is optional: the dashboard shows a greeting here and keeps "Dashboard" as the page title. --}}
+                <h1 class="app-topbar-title">{!! $__env->yieldContent('heading') ?: $__env->yieldContent('title') !!}</h1>
             </header>
 
             <main class="app-content">

@@ -15,12 +15,13 @@ class DashboardAccessTest extends TestCase
         $this->get('/dashboard')->assertRedirect(route('login'));
     }
 
-    public function test_a_logged_in_user_sees_the_dashboard_placeholder(): void
+    public function test_a_logged_in_user_sees_the_dashboard(): void
     {
-        $this->actingAs(User::factory()->create())
+        $this->actingAs(User::factory()->create(['name' => 'Jane Freelancer']))
             ->get('/dashboard')
             ->assertOk()
-            ->assertSeeText('Dashboard coming soon')
+            ->assertSeeText('Welcome back, Jane Freelancer')
+            ->assertSeeText('Recent Invoices')
             ->assertSee('action="' . route('logout') . '"', false);
     }
 

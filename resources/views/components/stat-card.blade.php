@@ -1,4 +1,4 @@
-@props(['label', 'value', 'icon'])
+@props(['label', 'value', 'icon', 'cents' => null])
 
 <x-card {{ $attributes }}>
     <div class="stat-card-body">
@@ -7,7 +7,8 @@
         </span>
 
         <div>
-            <p class="stat-value">{{ $value }}</p>
+            {{-- The text is the final value. data-value (cents) is the same value for the count-up animation. --}}
+            <p class="stat-value"{!! $cents !== null ? ' data-value="' . e($cents) . '"' : '' !!}>{{ $value }}</p>
             <p class="stat-label">{{ $label }}</p>
         </div>
     </div>

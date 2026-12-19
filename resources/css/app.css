@@ -11,6 +11,7 @@
 @import './modal.css';
 @import './invoice.css';
 @import './tabs.css';
+@import './dashboard.css';
 
 /* Map tokens onto Bootstrap variables */
 :root {
