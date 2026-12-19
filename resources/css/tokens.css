@@ -109,6 +109,10 @@
     --size-touch-target: 44px;
     --size-avatar: 44px;
     --size-logo-preview: 96px;
+    --size-toast-width: 380px;
+
+    /* Stacking: above the modal (1055) and its backdrop (1050) */
+    --z-toast: 1090;
 
     /* Motion durations (docs/MOTION.md). Motion itself is added in a later stage. */
     --motion-instant: 0ms;

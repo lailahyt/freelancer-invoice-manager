@@ -1,0 +1,56 @@
+/*
+ * Toast alerts (docs/DESIGN.md: alert-success, alert-error).
+ * They float over the page in the top right corner, so they never push the content down.
+ * The colors come from .alert-success and .alert-danger (app.css), the layout from .app-alert (components.css).
+ */
+
+.toast-region {
+    position: fixed;
+    z-index: var(--z-toast);
+    top: calc(var(--spacing-md) + env(safe-area-inset-top, 0px));
+    right: var(--spacing-md);
+    left: var(--spacing-md);
+    /* The empty area around the toast does not block clicks */
+    pointer-events: none;
+}
+
+/* From 576px (Bootstrap "sm") a toast has a fixed width in the corner. Media queries cannot read CSS variables. */
+@media (min-width: 576px) {
+    .toast-region {
+        left: auto;
+        width: var(--size-toast-width);
+    }
+}
+
+/* From 992px (--layout-breakpoint-desktop): a little more room from the edge */
+@media (min-width: 992px) {
+    .toast-region {
+        top: var(--spacing-lg);
+        right: var(--spacing-lg);
+    }
+}
+
+.app-toast {
+    margin: 0;
+    box-shadow: var(--elevation-overlay);
+    pointer-events: auto;
+}
+
+.app-alert-icon {
+    flex: 0 0 var(--size-icon);
+}
+
+.app-alert-title,
+.app-alert-text {
+    margin: 0;
+}
+
+.app-alert-title {
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
+    font-weight: var(--font-weight-label);
+}
+
+.app-alert-text {
+    overflow-wrap: anywhere;
+}

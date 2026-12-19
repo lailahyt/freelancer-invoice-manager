@@ -6,6 +6,8 @@
 </head>
 
 <body class="auth-body">
+    <x-flash-alerts />
+
     <div class="auth-layout">
         <aside class="auth-panel" aria-hidden="true">
             @include('partials.auth-illustration')
@@ -20,14 +22,6 @@
                     </p>
                     <h1 class="auth-tagline">@yield('tagline')</h1>
                 </header>
-
-                @if (session('error'))
-                    <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
-                @endif
-
-                @if (session('status'))
-                    <div class="alert alert-success" role="status">{{ session('status') }}</div>
-                @endif
 
                 @yield('content')
             </div>

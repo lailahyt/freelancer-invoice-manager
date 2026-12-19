@@ -8,6 +8,8 @@
  * App\Services\InvoiceCalculator: half up on every line, on the discount and on the tax.
  */
 
+import { cssDuration } from './css-duration';
+
 const DECIMAL_PATTERN = /^(\d+)(?:\.(\d{1,2}))?$/;
 const MAX_INTEGER_DIGITS = 12;
 
@@ -152,10 +154,7 @@ function initInvoiceForm(form) {
     }
 
     // Read how long the animation lasts from the motion token, so CSS stays the only place for it.
-    const durationOf = (name) => {
-        const value = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
-        return Number.isNaN(value) ? 0 : value;
-    };
+    const durationOf = (name) => cssDuration(name) ?? 0;
 
     function addRow() {
         if (activeRows().length >= maxItems) {

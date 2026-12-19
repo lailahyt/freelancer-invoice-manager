@@ -153,10 +153,13 @@ class InvoicePdfTest extends TestCase
             ->assertSeeText('Download PDF')
             ->getContent();
 
-        $this->assertSame(1, substr_count($html, 'class="btn btn-primary"'));
+        // The confirmation buttons inside the (closed) modals are not part of what the user sees on the page.
+        $visible = preg_replace('#<div class="modal fade".*?</form>#s', '', $html);
+
+        $this->assertSame(1, substr_count($visible, 'class="btn btn-primary"'));
         $this->assertStringContainsString(
             '<a href="' . route('invoices.pdf', $this->invoice) . '" class="btn btn-primary">Download PDF</a>',
-            $html,
+            $visible,
         );
     }
 

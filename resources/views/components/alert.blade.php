@@ -1,4 +1,4 @@
-@props(['type' => 'success'])
+@props(['type' => 'success', 'title' => null])
 
 @php
     throw_unless(
@@ -8,13 +8,19 @@
     );
 
     $isError = $type === 'error';
+    $title ??= $isError ? 'Something went wrong' : 'Success';
 @endphp
 
-{{-- Success disappears by itself (data-alert-auto-dismiss). Error stays until it is closed. --}}
+{{-- A toast. Success disappears by itself (data-alert-auto-dismiss). Error stays until it is closed. --}}
 <div data-alert @unless ($isError) data-alert-auto-dismiss @endunless
-    {{ $attributes->class(['alert', 'app-alert', 'alert-danger' => $isError, 'alert-success' => !$isError]) }}
+    {{ $attributes->class(['alert', 'app-alert', 'app-toast', 'alert-danger' => $isError, 'alert-success' => !$isError]) }}
     role="{{ $isError ? 'alert' : 'status' }}">
-    <div class="app-alert-message">{{ $slot }}</div>
+    <x-icon :name="$isError ? 'alert' : 'check-circle'" class="icon-lg app-alert-icon" />
+
+    <div class="app-alert-message">
+        <p class="app-alert-title">{{ $title }}</p>
+        <p class="app-alert-text">{{ $slot }}</p>
+    </div>
 
     <button type="button" class="app-alert-close" data-alert-close aria-label="Close message">
         <x-icon name="x" />

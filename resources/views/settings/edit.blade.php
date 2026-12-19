@@ -41,12 +41,11 @@
         </form>
     </x-card>
 
-    {{-- On phones the sidebar is gone, so Logout lives here. --}}
+    {{-- On phones the sidebar is gone, so Logout lives here. It opens the same confirmation as the sidebar. --}}
     <div class="d-lg-none">
-        <form method="POST" action="{{ route('logout') }}" class="settings-logout" data-prevent-double-submit>
-            @csrf
-
-            <button type="submit" class="btn btn-outline-primary w-100">Logout</button>
-        </form>
+        <div class="settings-logout">
+            <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal"
+                data-bs-target="#logout-confirm">Logout</button>
+        </div>
     </div>
 @endsection

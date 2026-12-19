@@ -4,6 +4,8 @@ import 'bootstrap/js/dist/modal';
 // Service rows and live total preview of the invoice form.
 import './invoice-form';
 
+import { cssDuration } from './css-duration';
+
 // Disable the submit buttons of a form once it is sent, so a double click cannot
 // submit it twice. Opt in with the data-prevent-double-submit attribute on the form.
 document.addEventListener('submit', (event) => {
@@ -41,11 +43,9 @@ window.addEventListener('pageshow', (event) => {
 // the time set in --motion-toast-visible. The timer pauses while the pointer or the
 // keyboard focus is on the alert. An error alert stays until the user closes it.
 document.querySelectorAll('[data-alert-auto-dismiss]').forEach((alert) => {
-    const visibleFor = parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue('--motion-toast-visible'),
-    );
+    const visibleFor = cssDuration('--motion-toast-visible');
 
-    if (Number.isNaN(visibleFor)) {
+    if (visibleFor === null) {
         return;
     }
 

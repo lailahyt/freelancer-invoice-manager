@@ -6,6 +6,9 @@
 </head>
 
 <body>
+    {{-- Success and error messages after an action: floating toast in the top right corner. --}}
+    <x-flash-alerts />
+
     @php
         $user = auth()->user();
 
@@ -64,14 +67,13 @@
                 @endforeach
             </nav>
 
-            <form method="POST" action="{{ route('logout') }}" class="sidebar-logout">
-                @csrf
-
-                <button type="submit" class="sidebar-nav-item">
+            {{-- Logout asks for a confirmation first (the modal is at the end of the page). --}}
+            <div class="sidebar-logout">
+                <button type="button" class="sidebar-nav-item" data-bs-toggle="modal" data-bs-target="#logout-confirm">
                     <x-icon name="logout" class="icon-lg" />
                     <span>Logout</span>
                 </button>
-            </form>
+            </div>
         </aside>
 
         <div class="app-main">
@@ -81,13 +83,6 @@
             </header>
 
             <main class="app-content">
-                {{-- One alert at a time. An error wins over a success message. --}}
-                @if (session('error'))
-                    <x-alert type="error">{{ session('error') }}</x-alert>
-                @elseif (session('success'))
-                    <x-alert type="success">{{ session('success') }}</x-alert>
-                @endif
-
                 @yield('content')
             </main>
         </div>
@@ -104,6 +99,8 @@
             @endforeach
         </nav>
     </div>
+
+    @include('partials.logout-modal')
 </body>
 
 </html>
