@@ -13,6 +13,7 @@
 @import './tabs.css';
 @import './dashboard.css';
 @import './toast.css';
+@import './motion.css';
 
 /* Map tokens onto Bootstrap variables */
 :root {

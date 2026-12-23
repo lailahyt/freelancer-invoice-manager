@@ -1,12 +1,21 @@
 {{--
     Own-made illustration: desk with a laptop, two plants, a coin and an invoice sheet.
     Colors come from CSS classes (see auth.css), never from values written here.
-    Group ids are used by the motion stage: plant-left, plant-right, coin, invoice-paper.
-    desk-scene is the part that stays still.
+    Motion (resources/css/motion.css):
+    - The classes ill-enter-* are the entrance. desk-scene, the plants and the floating objects come in one after another.
+    - plant-left, plant-right, coin and invoice-paper move slowly after the entrance (ambient motion).
+      They sit inside a wrapper group, so the entrance and the ambient motion never move the same element.
+    - desk-scene stays still.
+    The pause button stops the ambient motion (resources/js/auth-motion.js).
 --}}
 <div class="auth-illustration">
+    <button type="button" class="ill-pause" aria-pressed="false" aria-label="Pause animation" data-ill-pause>
+        <x-icon name="pause" class="icon-lg icon-pause" />
+        <x-icon name="play" class="icon-lg icon-play" />
+    </button>
+
     <svg viewBox="0 80 480 270" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-        <g id="desk-scene">
+        <g id="desk-scene" class="ill-enter">
             <circle cx="240" cy="215" r="128" class="ill-surface" fill-opacity="0.12" />
             <ellipse cx="240" cy="332" rx="200" ry="8" class="ill-secondary"
                 fill-opacity="0.25" />
@@ -41,6 +50,7 @@
             <path d="M342 231h5a6 6 0 0 1 0 12h-5" class="ill-stroke-surface" stroke-width="3" stroke-linecap="round" />
         </g>
 
+        <g class="ill-enter ill-enter-1">
         <g id="plant-left">
             <polygon points="22,326 58,326 54,296 26,296" class="ill-primary-soft" />
             <rect x="22" y="290" width="36" height="8" rx="3" class="ill-surface" />
@@ -49,6 +59,9 @@
             <path d="M40 290C26 260 26 220 40 186C54 220 54 260 40 290Z" class="ill-success" />
         </g>
 
+        </g>
+
+        <g class="ill-enter ill-enter-2">
         <g id="plant-right">
             <polygon points="422,326 458,326 454,300 426,300" class="ill-warning-bg" />
             <rect x="422" y="294" width="36" height="8" rx="3" class="ill-surface" />
@@ -59,6 +72,9 @@
             <circle cx="440" cy="262" r="12" class="ill-success" />
         </g>
 
+        </g>
+
+        <g class="ill-enter ill-enter-3">
         <g id="coin">
             <circle cx="338" cy="150" r="22" class="ill-warning-bg" />
             <circle cx="338" cy="150" r="16" class="ill-stroke-warning" stroke-width="2" />
@@ -76,6 +92,7 @@
             <rect x="102" y="166" width="20" height="5" rx="2.5" class="ill-secondary"
                 fill-opacity="0.4" />
             <rect x="124" y="164" width="28" height="9" rx="4.5" class="ill-primary-strong" />
+        </g>
         </g>
     </svg>
 </div>

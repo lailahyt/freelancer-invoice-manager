@@ -1,0 +1,502 @@
+/*
+ * Motion (docs/MOTION.md).
+ *
+ * Rules kept in this file:
+ * - Durations, easings, distances and delays all come from the tokens in tokens.css.
+ * - Only transform and opacity move. Color changes are allowed on small elements.
+ *   The one exception is grid-template-rows for the service rows (see invoice.css).
+ * - The "all" keyword is never used for transitions. Every transition names its properties.
+ * - will-change is used only on the four animated groups of the login illustration.
+ * - Entrance animations sit inside "prefers-reduced-motion: no-preference", so with
+ *   "reduce motion" nothing is hidden while it waits for its delay.
+ *
+ * This file is imported after Bootstrap, so it replaces Bootstrap's own transitions
+ * (which also animate box-shadow). The focus ring always appears at once.
+ */
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes shift-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--distance-shift));
+    }
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--distance-shift)));
+    }
+}
+
+@keyframes toast-exit {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes badge-updated {
+    from {
+        opacity: 0.6;
+        transform: scale(var(--scale-badge-from));
+    }
+}
+
+@keyframes spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sway-left {
+    from {
+        transform: rotate(-2deg);
+    }
+
+    to {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes sway-right {
+    from {
+        transform: rotate(2deg);
+    }
+
+    to {
+        transform: rotate(-2deg);
+    }
+}
+
+@keyframes float-coin {
+    to {
+        transform: translateY(calc(-1 * var(--distance-float-md)));
+    }
+}
+
+@keyframes float-paper {
+    from {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    to {
+        transform: translateY(calc(-1 * var(--distance-float-sm))) rotate(1deg);
+    }
+}
+
+/* ---------- Entrances (only when the user did not ask for less motion) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* page-enter: the content area fades in on every page */
+    .app-content {
+        animation: fade-in var(--motion-normal) var(--ease-enter) backwards;
+    }
+
+    /*
+     * dashboard-cards-enter: three stat cards, then the table card. Only on the first visit
+     * in a browser session (the script in dashboard.blade.php sets .dashboard-first).
+     * 3 steps of 60ms + 400ms = 580ms, under the 600ms limit.
+     */
+    .dashboard-first .app-content {
+        animation: none;
+    }
+
+    .dashboard-first .dashboard-stats>.card,
+    .dashboard-first .dashboard-table-card {
+        animation: shift-in var(--motion-slow) var(--ease-enter) backwards;
+        animation-delay: calc(var(--stagger-step-default) * var(--n, 0));
+    }
+
+    .dashboard-first .dashboard-stats>.card:nth-child(2) {
+        --n: 1;
+    }
+
+    .dashboard-first .dashboard-stats>.card:nth-child(3) {
+        --n: 2;
+    }
+
+    .dashboard-first .dashboard-table-card {
+        --n: 3;
+    }
+
+    /* auth-form-entrance: logo, tagline, fields, checkbox, button, link. 250ms, steps of 50ms. */
+    .auth-logo,
+    .auth-tagline,
+    .auth-fields>*,
+    .auth-form>form:not(.auth-fields),
+    .auth-switch {
+        animation: shift-in var(--motion-normal) var(--ease-enter) backwards;
+        animation-delay: calc(var(--stagger-step-auth-form) * var(--n, 0));
+    }
+
+    .auth-tagline {
+        --n: 1;
+    }
+
+    .auth-fields>:nth-child(1) {
+        --n: 2;
+    }
+
+    .auth-fields>:nth-child(2) {
+        --n: 3;
+    }
+
+    .auth-fields>:nth-child(3) {
+        --n: 4;
+    }
+
+    .auth-fields>:nth-child(4) {
+        --n: 5;
+    }
+
+    .auth-fields>:nth-child(5) {
+        --n: 6;
+    }
+
+    /* Login has 4 children (2 fields, checkbox, button), register has 5. The last step is 7, so 250ms + 7 x 50ms = 600ms. */
+    .auth-form>form:not(.auth-fields) {
+        --n: 6;
+    }
+
+    .auth-switch {
+        --n: 7;
+    }
+
+    /* auth-illustration-entrance: 4 steps (desk, left plant, right plant, coin and paper) of 60ms + 400ms = 580ms */
+    .ill-enter {
+        animation: shift-in var(--motion-slow) var(--ease-enter) backwards;
+        animation-delay: calc(var(--stagger-step-default) * var(--n, 0));
+    }
+
+    .ill-enter-1 {
+        --n: 1;
+    }
+
+    .ill-enter-2 {
+        --n: 2;
+    }
+
+    .ill-enter-3 {
+        --n: 3;
+    }
+
+    /*
+     * Ambient motion: starts after the entrance has finished and repeats forever.
+     * The groups sit inside the .ill-enter wrappers, so the entrance and this motion
+     * never try to move the same element. desk-scene is not listed here: it stays still.
+     */
+    #plant-left,
+    #plant-right,
+    #coin,
+    #invoice-paper {
+        transform-box: fill-box;
+        animation-timing-function: var(--ease-ambient);
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+        animation-delay: var(--motion-ambient-start);
+        will-change: transform;
+    }
+
+    #plant-left {
+        transform-origin: 50% 100%;
+        animation-name: sway-left;
+        animation-duration: var(--motion-ambient-medium);
+    }
+
+    #plant-right {
+        transform-origin: 50% 100%;
+        animation-name: sway-right;
+        animation-duration: var(--motion-ambient-long);
+    }
+
+    #coin {
+        transform-origin: 50% 50%;
+        animation-name: float-coin;
+        animation-duration: var(--motion-ambient-short);
+    }
+
+    #invoice-paper {
+        transform-origin: 50% 50%;
+        animation-name: float-paper;
+        animation-duration: var(--motion-ambient-long);
+        animation-delay: calc(var(--motion-ambient-start) + var(--motion-ambient-offset));
+    }
+
+    /* The pause button, and a hidden browser tab, stop all ambient motion. */
+    .auth-panel.is-paused :is(#plant-left, #plant-right, #coin, #invoice-paper),
+    .auth-panel.is-tab-hidden :is(#plant-left, #plant-right, #coin, #invoice-paper) {
+        animation-play-state: paused;
+    }
+}
+
+/* ---------- Login: input line and arrow button ---------- */
+
+/* Closing: the line shrinks back in 150ms. Opening (below): it grows in 250ms. */
+.input-line::after {
+    transition: transform var(--motion-fast) var(--ease-exit);
+}
+
+.input-line:focus-within::after {
+    transition: transform var(--motion-normal) var(--ease-enter);
+}
+
+.input-line-icon {
+    transition: color var(--motion-fast) var(--ease-standard);
+}
+
+/* The error message fades in. The field does not shake. */
+.input-line-message,
+.field-error {
+    animation: fade-in var(--motion-fast) var(--ease-enter);
+}
+
+.btn-auth-icon .icon {
+    transition: transform var(--motion-fast) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-auth:hover:not(:disabled) .btn-auth-icon .icon {
+        transform: translateX(var(--distance-nudge));
+    }
+}
+
+/* ---------- Illustration pause button ---------- */
+
+.auth-panel {
+    position: relative;
+}
+
+.ill-pause {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-touch-target);
+    height: var(--size-touch-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+    transition:
+        background-color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-fast) var(--ease-standard);
+}
+
+.ill-pause:active {
+    transform: scale(var(--scale-press));
+}
+
+.ill-pause:focus-visible {
+    outline: 0;
+    box-shadow: var(--elevation-focus-ring);
+}
+
+/* One icon at a time: pause while it moves, play while it is paused */
+.ill-pause .icon-play,
+.ill-pause[aria-pressed="true"] .icon-pause {
+    display: none;
+}
+
+.ill-pause[aria-pressed="true"] .icon-play {
+    display: block;
+}
+
+/* ---------- Buttons: hover, press, loading ---------- */
+
+.btn {
+    transition:
+        color var(--motion-fast) var(--ease-standard),
+        background-color var(--motion-fast) var(--ease-standard),
+        border-color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-fast) var(--ease-standard);
+}
+
+/* Press: a small shrink. Disabled and loading buttons do not react. */
+.btn:active:not(:disabled):not(.disabled):not(.is-loading) {
+    transform: scale(var(--scale-press));
+}
+
+.btn.is-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    pointer-events: none;
+}
+
+.btn.is-loading:disabled {
+    opacity: 1;
+}
+
+.btn-spinner {
+    display: inline-block;
+    flex: 0 0 var(--size-icon-sm);
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    border: var(--size-spinner-stroke) solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-pill);
+    animation: spinner-rotate var(--motion-spinner) var(--ease-linear) infinite;
+}
+
+/* The text is read by screen readers. It is shown on screen only when the spinner is not. */
+.btn-loading-label {
+    position: absolute;
+    width: var(--size-visually-hidden);
+    height: var(--size-visually-hidden);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Form controls: only the colors change slowly. The focus ring is not animated. */
+.form-control,
+.form-select {
+    transition: border-color var(--motion-fast) var(--ease-standard);
+}
+
+.form-check-input {
+    transition:
+        background-color var(--motion-fast) var(--ease-standard),
+        border-color var(--motion-fast) var(--ease-standard);
+}
+
+.page-link {
+    transition:
+        color var(--motion-fast) var(--ease-standard),
+        background-color var(--motion-fast) var(--ease-standard),
+        border-color var(--motion-fast) var(--ease-standard);
+}
+
+/* ---------- Navigation, tabs and table rows ---------- */
+
+.sidebar-nav-item,
+.bottom-nav-item {
+    transition:
+        color var(--motion-fast) var(--ease-standard),
+        background-color var(--motion-fast) var(--ease-standard);
+}
+
+.tab {
+    transition:
+        color var(--motion-fast) var(--ease-standard),
+        border-color var(--motion-fast) var(--ease-standard);
+}
+
+/*
+ * table-row-hover: the row color is set on the cells, so it can fade. Bootstrap's own
+ * hover color is switched off here, and the new one only works on devices with a pointer.
+ */
+.data-table {
+    --bs-table-hover-bg: transparent;
+}
+
+.data-table tbody td {
+    transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.data-table .col-actions {
+    transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .data-table tbody tr:hover>td {
+        background-color: var(--color-primary-soft);
+    }
+}
+
+/* ---------- Modal ---------- */
+
+/* Opening: 250ms. Closing: 150ms, a little quicker. */
+.fade {
+    transition: opacity var(--motion-normal) var(--ease-enter);
+}
+
+.fade:not(.show) {
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-exit);
+}
+
+/* Bootstrap fades the backdrop in first and then shows the dialog, so the backdrop is kept short (150ms + 250ms = 400ms). */
+.modal-backdrop.fade {
+    transition: opacity var(--motion-fast) var(--ease-standard);
+}
+
+.modal.fade .modal-dialog {
+    transform: translateY(calc(-1 * var(--distance-modal)));
+    transition: transform var(--motion-normal) var(--ease-enter);
+}
+
+.modal.fade:not(.show) .modal-dialog {
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-exit);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+/* ---------- Toast alerts ---------- */
+
+.app-toast {
+    animation: toast-enter var(--motion-normal) var(--ease-enter) backwards;
+}
+
+.app-toast.is-leaving {
+    animation: toast-exit var(--motion-fast) var(--ease-exit) forwards;
+}
+
+/* ---------- Status badge after Mark as paid / unpaid ---------- */
+
+.status-badge.is-updated {
+    animation: badge-updated var(--motion-normal) var(--ease-emphasis);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* The login illustration is a still picture, and there is nothing left for the pause button to stop. */
+    .ill-pause {
+        display: none;
+    }
+
+    /* Instead of a spinner the button says what it is doing. */
+    .btn-spinner {
+        display: none;
+    }
+
+    .btn-loading-label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+    }
+
+    /* Colors still change, because that is not movement. Only the movement is removed. */
+    .btn:active:not(:disabled):not(.disabled):not(.is-loading),
+    .btn-auth:hover:not(:disabled) .btn-auth-icon .icon {
+        transform: none;
+    }
+}

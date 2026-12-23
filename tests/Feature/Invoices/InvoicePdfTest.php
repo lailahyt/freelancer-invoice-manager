@@ -157,8 +157,8 @@ class InvoicePdfTest extends TestCase
         $visible = preg_replace('#<div class="modal fade".*?</form>#s', '', $html);
 
         $this->assertSame(1, substr_count($visible, 'class="btn btn-primary"'));
-        $this->assertStringContainsString(
-            '<a href="' . route('invoices.pdf', $this->invoice) . '" class="btn btn-primary">Download PDF</a>',
+        $this->assertMatchesRegularExpression(
+            '#<a href="' . preg_quote(route('invoices.pdf', $this->invoice), '#') . '" class="btn btn-primary"[^>]*>Download PDF</a>#',
             $visible,
         );
     }
@@ -169,7 +169,8 @@ class InvoicePdfTest extends TestCase
 
         $this->actingAs($this->user)
             ->get(route('invoices.show', $this->invoice))
-            ->assertSee('<a href="' . route('invoices.pdf', $this->invoice) . '" class="btn btn-primary">Download PDF</a>', false);
+            ->assertSee('<a href="' . route('invoices.pdf', $this->invoice) . '" class="btn btn-primary"', false)
+            ->assertSeeText('Download PDF');
     }
 
     // ---- What is on the page ----

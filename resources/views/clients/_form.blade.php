@@ -16,7 +16,7 @@
         help="Optional." />
 
     <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="submit" class="btn btn-primary" data-loading-label="Saving…">Save</button>
         <a href="{{ route('clients.index') }}" class="btn btn-outline-primary">Cancel</a>
     </div>
 </form>

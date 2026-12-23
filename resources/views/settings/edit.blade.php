@@ -36,7 +36,7 @@
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Save changes</button>
+                <button type="submit" class="btn btn-primary" data-loading-label="Saving…">Save changes</button>
             </div>
         </form>
     </x-card>

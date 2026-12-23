@@ -4,10 +4,16 @@ import 'bootstrap/js/dist/modal';
 // Service rows and live total preview of the invoice form.
 import './invoice-form';
 
-import { cssDuration } from './css-duration';
+// Motion (docs/MOTION.md). Each file only does something on the pages that have its markup.
+import './alerts';
+import './auth-motion';
+import './badge-motion';
+import './dashboard-motion';
+import { startLoading, stopLoading } from './button-loading';
 
 // Disable the submit buttons of a form once it is sent, so a double click cannot
 // submit it twice. Opt in with the data-prevent-double-submit attribute on the form.
+// A button with data-loading-label also shows its loading state.
 document.addEventListener('submit', (event) => {
     const form = event.target;
 
@@ -21,6 +27,11 @@ document.addEventListener('submit', (event) => {
     }
 
     form.querySelectorAll('button[type="submit"]').forEach((button) => {
+        // The width is read before the button is disabled.
+        if (button.hasAttribute('data-loading-label')) {
+            startLoading(button);
+        }
+
         button.disabled = true;
     });
 });
@@ -35,41 +46,7 @@ window.addEventListener('pageshow', (event) => {
     document
         .querySelectorAll('form[data-prevent-double-submit] button[type="submit"]')
         .forEach((button) => {
+            stopLoading(button);
             button.disabled = false;
         });
-});
-
-// Flash alerts. A success alert (data-alert-auto-dismiss) disappears by itself after
-// the time set in --motion-toast-visible. The timer pauses while the pointer or the
-// keyboard focus is on the alert. An error alert stays until the user closes it.
-document.querySelectorAll('[data-alert-auto-dismiss]').forEach((alert) => {
-    const visibleFor = cssDuration('--motion-toast-visible');
-
-    if (visibleFor === null) {
-        return;
-    }
-
-    let timer = null;
-
-    const start = () => {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => alert.remove(), visibleFor);
-    };
-
-    const pause = () => window.clearTimeout(timer);
-
-    alert.addEventListener('mouseenter', pause);
-    alert.addEventListener('focusin', pause);
-    alert.addEventListener('mouseleave', start);
-    alert.addEventListener('focusout', start);
-
-    start();
-});
-
-document.addEventListener('click', (event) => {
-    const closeButton = event.target.closest('[data-alert-close]');
-
-    if (closeButton) {
-        closeButton.closest('[data-alert]')?.remove();
-    }
 });

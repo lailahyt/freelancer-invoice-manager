@@ -12,12 +12,14 @@
                 <div class="invoice-head">
                     <div class="invoice-head-title">
                         <h2 class="invoice-number h3">{{ $invoice->number }}</h2>
-                        <x-status-badge :status="$invoice->display_status" />
+                        {{-- badge_updated is a flash value set by Mark as paid / unpaid. It plays the badge animation once. --}}
+                        <x-status-badge :status="$invoice->display_status" :updated="(int) session('badge_updated') === $invoice->id" />
                     </div>
 
                     <div class="row-actions">
                         {{-- The one primary button of this page. --}}
-                        <a href="{{ route('invoices.pdf', $invoice) }}" class="btn btn-primary">Download PDF</a>
+                        <a href="{{ route('invoices.pdf', $invoice) }}" class="btn btn-primary" data-loading-link
+                            data-loading-label="Preparing…">Download PDF</a>
 
                         {{-- Unpaid: Mark as paid. Paid: Mark as unpaid (with a confirmation), which unlocks the invoice. --}}
                         @can('markPaid', $invoice)

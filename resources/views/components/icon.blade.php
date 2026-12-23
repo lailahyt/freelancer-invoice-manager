@@ -73,6 +73,15 @@
             <path d="M8 12.5l3 3 5-6" />
         @break
 
+        @case('pause')
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+        @break
+
+        @case('play')
+            <path d="M8 5l11 7-11 7z" />
+        @break
+
         @case('x')
             <path d="M6 6l12 12" />
             <path d="M18 6L6 18" />

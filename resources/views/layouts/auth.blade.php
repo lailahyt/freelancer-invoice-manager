@@ -9,7 +9,8 @@
     <x-flash-alerts />
 
     <div class="auth-layout">
-        <aside class="auth-panel" aria-hidden="true">
+        {{-- The picture itself is hidden from screen readers (aria-hidden on the svg). The pause button is not. --}}
+        <aside class="auth-panel" aria-label="Illustration">
             @include('partials.auth-illustration')
         </aside>
 

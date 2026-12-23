@@ -110,11 +110,13 @@
     --size-avatar: 44px;
     --size-logo-preview: 96px;
     --size-toast-width: 380px;
+    --size-spinner-stroke: 2px;
+    --size-visually-hidden: 1px;
 
     /* Stacking: above the modal (1055) and its backdrop (1050) */
     --z-toast: 1090;
 
-    /* Motion durations (docs/MOTION.md). Motion itself is added in a later stage. */
+    /* Motion durations (docs/MOTION.md) */
     --motion-instant: 0ms;
     --motion-fast: 150ms;
     --motion-normal: 250ms;
@@ -125,6 +127,12 @@
     --motion-ambient-long: 6500ms;
     --motion-spinner: 700ms;
     --motion-toast-visible: 4000ms;
+    /* Download PDF button: how long it stays in its loading state before it can be used again */
+    --motion-download-reset: 2000ms;
+    /* Login illustration: the entrance takes 580ms, the ambient motion starts about 600ms later.
+       The paper starts later than the right plant, because both last 6.5s and would move in step. */
+    --motion-ambient-start: 1200ms;
+    --motion-ambient-offset: 1500ms;
 
     /* Motion easings */
     --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
@@ -139,6 +147,7 @@
     --distance-float-sm: 6px;
     --distance-float-md: 8px;
     --distance-shift: 12px;
+    --distance-modal: 16px;
     --scale-press: 0.97;
     --scale-badge-from: 0.9;
 
